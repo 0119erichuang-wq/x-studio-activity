@@ -8,9 +8,9 @@ function setStatus(t){document.getElementById('status').textContent=t;}
 async function init(){
  render();
  if(!window.FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||FIREBASE_CONFIG.apiKey.includes('貼上')){setStatus('編輯功能尚未完成設定，請先完成 Firebase 設定。');return;}
- firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
+ firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
  try{const snap=await db.collection('site').doc('content').get();if(snap.exists){current={...DEFAULTS,...snap.data()};render();}}catch(e){console.warn(e);}
- auth.onAuthStateChanged(u=>{document.getElementById('editBtn').textContent=u&&ADMIN_EMAILS.includes((u.email||'').toLowerCase())?'編輯中':'編輯';});
+ auth.onAuthStateChanged(u=>{document.getElementById('editBtn').textContent=u&&ADMIN_EMAILS.includes((u.email||'').toLowerCase())?'編輯（已登入）':'編輯';});
 }
 async function openEditor(){
  const dlg=document.getElementById('editor');fillForm();dlg.showModal();
