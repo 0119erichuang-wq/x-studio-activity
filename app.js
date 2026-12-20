@@ -1,6 +1,6 @@
 
 const ADMIN_EMAILS=['0119ericeric@gmail.com','0119erichuang@gmail.com'];
-function nextGrandmaDate(){const anchor=new Date(2026,11,20);const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());let d=new Date(anchor);while(d<=today)d.setDate(d.getDate()+14);const wk=['日','一','二','三','四','五','六'][d.getDay()];return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+wk+'）';}
+function nextGrandmaDate(){const anchor=new Date(2027,0,3);const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());let d=new Date(anchor);while(d<today)d.setDate(d.getDate()+14);const wk=['日','一','二','三','四','五','六'][d.getDay()];return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+wk+'）';}
 const DEFAULTS={grandmaDate:nextGrandmaDate(),grandmaNote:'每兩週一次，星期日去阿嬤家。',eventTitle:'目前沒有已公布的活動',eventDate:'',eventNote:'新活動確定後會更新在這一頁，請再回來查看。',noticeTitle:'目前沒有公告',noticeBody:'重要消息會公布在這一頁，請再回來查看。'};
 let db=null,auth=null,current={...DEFAULTS};
 function render(){document.querySelectorAll('[data-field]').forEach(el=>{const v=current[el.dataset.field];el.textContent=v||'';el.style.display=v?'':'none';});}
