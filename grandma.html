@@ -3,22 +3,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>去阿嬤家｜X工作室</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;background:#f4f4f4;color:#111}
-header{background:#111;color:#fff;padding:28px 20px;text-align:center}
+header{position:relative;background:#111;color:#fff;padding:28px 20px;text-align:center}
 .logo{width:72px;height:72px;margin:0 auto 10px;border:3px solid #fff;border-radius:18px;display:grid;place-items:center;font-size:44px;font-weight:900;font-style:italic}
 h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#ccc}
+#editBtn{position:absolute;top:14px;right:14px;background:#fff;color:#111;border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer}
 nav{display:flex;gap:8px;justify-content:center;padding:14px;flex-wrap:wrap}
 nav a{padding:10px 18px;border:2px solid #111;border-radius:999px;color:#111;text-decoration:none;font-weight:700;background:#fff}
 nav a.active{background:#111;color:#fff}
 main{max-width:640px;margin:0 auto;padding:10px 16px 40px}
 .card{background:#fff;border-radius:20px;padding:28px 22px;box-shadow:0 4px 18px rgba(0,0,0,.08);text-align:center}
 .icon{font-size:52px}.card h2{font-size:26px;margin:10px 0}
-.big{font-size:22px;font-weight:800;margin:14px 0}.muted{color:#666;line-height:1.7}
+.big{font-size:22px;font-weight:800;margin:14px 0;white-space:pre-line}.muted{color:#666;line-height:1.7;white-space:pre-line}
 .menu{display:grid;gap:14px}.menu a{display:block;background:#111;color:#fff;text-decoration:none;border-radius:18px;padding:24px;font-size:22px;font-weight:800}
 .menu a:nth-child(2){background:#fff;color:#111;border:3px solid #111}
 .menu small{display:block;font-size:14px;font-weight:400;opacity:.75;margin-top:6px}
 footer{text-align:center;color:#888;padding:20px;font-size:13px}
+dialog{border:0;border-radius:20px;padding:24px;width:min(92vw,520px);max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:4px 0 14px;font-size:22px}label{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea{width:100%;padding:11px;border:2px solid #ddd;border-radius:12px;font:inherit}
+.row{display:flex;gap:10px;margin-top:20px}.row button{flex:1;padding:13px;border-radius:12px;border:2px solid #111;font-weight:800;cursor:pointer;background:#fff}
+.row button.primary{background:#111;color:#fff}#status{color:#666;line-height:1.6}
 </style></head><body>
-<header><div class="logo">X</div><h1>X工作室</h1><p>活動資訊</p></header>
+<header><button id="editBtn">編輯</button><div class="logo">X</div><h1>X工作室</h1><p>活動資訊</p></header>
 <nav><a href="grandma.html" class="active">去阿嬤家</a><a href="events.html" class="">最近活動</a><a href="notice.html" class="">公告</a></nav><main><section class="card"><div class="icon">🏠</div><h2>去阿嬤家</h2>
-<p class="big">下一次日期尚未公布</p><p class="muted">日期確定後會更新在這一頁，<br>請再回來查看。</p></section></main>
-<footer>X工作室</footer></body></html>
+<p class="big" data-field="grandmaDate"></p><p class="muted" data-field="grandmaNote"></p></section></main>
+<footer>X工作室</footer>
+<dialog id="editor"><h3>編輯內容</h3><p id="status"></p>
+<label>去阿嬤家日期</label><input id="grandmaDate" placeholder="例如：2027年1月10日（日）中午12點">
+<label>去阿嬤家備註</label><textarea id="grandmaNote" rows="2"></textarea>
+<label>活動名稱</label><input id="eventTitle" placeholder="例如：新年聚餐">
+<label>活動日期</label><input id="eventDate" placeholder="例如：2027年2月14日 晚上6點">
+<label>活動備註</label><textarea id="eventNote" rows="2"></textarea>
+<label>公告標題</label><input id="noticeTitle">
+<label>公告內容</label><textarea id="noticeBody" rows="4"></textarea>
+<div class="row"><button id="closeBtn">關閉</button><button id="logoutBtn">登出</button><button id="saveBtn" class="primary">儲存發布</button></div></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script><script src="app.js"></script>
+</body></html>
